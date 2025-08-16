@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict your Gift's Price</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Flex container for form and prediction */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        /* Form styling */
+        form {
+            flex: 1;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        input[type="number"] {
+            width: 49%; /* Adjust width for number inputs */
+            display: inline-block;
+            margin-right: 2%;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Prediction display on the right */
+        .prediction {
+            flex: 0.4;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2ecc71;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 800px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .prediction {
+                margin-top: 20px;
+                font-size: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Welcome to Marriage Gift's Price Predictor</h1>
+    <div class="container">
+        <!-- Form Section -->
+        <form action="/predict" method="POST" onsubmit="return validateForm()">
+            <label>Women's Age</label>
+            <input name="women's age" type="number" required>
+
+            <label>Man's Age</label>
+            <input name="men's age" type="number" required>
+
+            <label>Family Type</label>
+            <select id="family type" name="family type" required>
+                <option value="">Please select a Family Type</option>
+                <option value="rich class">Rich Class</option>
+                <option value="higher class">Higher Class</option>
+                <option value="higher middle class">Higher Middle Class</option>
+                <option value="lower middle class">Lower Middle Class</option>
+                <option value="lower class">Lower Class</option>
+                <option value="poverty level">Poverty Level</option>
+            </select>
+
+            <label>Girl's Job</label>
+            <select id="girl's job" name="girl's job" required>
+                <option value="">Please select Girl's Job</option>
+                <option value="businesswoman">Businesswoman</option>
+                <option value="entrepreneur">Entrepreneur</option>
+                <option value="service holder">Service Holder</option>
+                <option value="lower service holder">Lower Service Holder</option>
+                <option value="lower worker">Lower Worker</option>
+                <option value="day labour">Day Labour</option>
+            </select>
+
+            <label>Boy's Job</label>
+            <select id="boy's job" name="boy's job" required>
+                <option value="">Please select Boy's Job</option>
+                <option value="businessman">Businessman</option>
+                <option value="entrepreneur">Entrepreneur</option>
+                <option value="high service holder">High Service Holder</option>
+                <option value="service holder">Service Holder</option>
+                <option value="lower worker">Lower Worker</option>
+                <option value="farmer">Farmer</option>
+                <option value="day labour">Day Labour</option>
+            </select>
+
+            <label>Marriage Condition</label>
+            <select id="marry condition" name="marry condition" required>
+                <option value="">Please select Marriage Condition</option>
+                <option value="arranged marriage">Arranged Marriage</option>
+                <option value="love marriage">Love Marriage</option>
+                <option value="forced marriage">Forced Marriage</option>
+            </select>
+
+            <label>Woman's Marital Status</label>
+            <select id="women married/unmarried" name="women married/unmarried" required>
+                <option value="">Please select Marital Status</option>
+                <option value="single">Single</option>
+                <option value="widow">Widow</option>
+                <option value="divorced">Divorced</option>
+            </select>
+            <button type="submit">Predict</button>
+        </form>
+
+        <!-- Prediction Display -->
+        <div class="prediction">
+            <h3>Predicted Gift Price: ₹<span id="prediction-value">{{prediction}}</span> including all gifts</h3>
+        </div>
+    </div>
+
+    <script>
+        // Validation function
+        function validateForm() {
+            // Check if all fields have a valid selection
+            const selects = document.querySelectorAll('select');
+            for (let i = 0; i < selects.length; i++) {
+                if (selects[i].value === "") {
+                    alert("Please fill all the required fields.");
+                    return false; // Prevent form submission if any field is empty
+                }
+            }
+            return true; // Allow form submission if all fields are filled
+        }
+    </script>
+</body>
+</html>
+
+
